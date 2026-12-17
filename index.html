@@ -116,6 +116,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.15;ma
 .mini{width:8px;height:8px;transform:rotate(45deg);background:var(--gris)}.mini.on{background:var(--verde)}
 .proxima{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:14px 28px 14px 24px}
 .proxima.boxeo{background:var(--rojo)}.proxima.funcional{background:var(--azul)}.proxima.openbox{background:var(--solido);box-shadow:inset 0 0 0 2px #fff}.proxima.vacia{background:var(--carbon)}
+.res-lista{display:grid;gap:10px;margin-top:10px}
 .proxima .h{font-family:var(--display);font-weight:700;font-size:28px;line-height:1}
 .proxima .n{font-weight:700}.proxima .m{font-size:14px}
 
@@ -993,7 +994,7 @@ P.reservas=()=>{const s=yo();const L=proximas(s.id),E=evProx().filter(e=>e.ids.h
   <div class="pestanas" role="tablist" aria-label="Reservas" style="margin-top:12px">
     <button class="pestana punta" role="tab" aria-selected="${S.tabRes==="prox"}" data-act="tabRes" data-v="prox">Próximas</button>
     <button class="pestana punta" role="tab" aria-selected="${S.tabRes==="hist"}" data-act="tabRes" data-v="hist">Historial</button></div>
-  ${S.tabRes==="prox"?(L.length||E.length?`<ul class="lista">${L.map(x=>`<li><span><span class="tag" style="background:${DISC[x.c.disc].color}" aria-hidden="true"></span><button class="btn-texto" data-act="clase" data-id="${x.c.id}">${DISC[x.c.disc].nombre}: ${esc(x.c.n)}</button><br><small class="sub">${cap(fLarga.format(x.c.d))}</small></span><span>${x.c.h}</span></li>`).join("")}${E.map(e=>`<li><span><span class="tag" style="background:${DISC[e.disc].color}" aria-hidden="true"></span><button class="btn-texto" data-act="evento" data-id="${e.id}">Evento: ${esc(e.n)}</button><br><small class="sub">${cap(fLarga.format(e.d))}</small></span><span>${e.h}</span></li>`).join("")}</ul>`
+  ${S.tabRes==="prox"?(L.length||E.length?`<p class="sub" style="margin-top:12px">Toca una reserva para verla o cancelarla.</p><div class="res-lista">${L.map(x=>`<button class="proxima punta ${x.c.disc}" data-act="clase" data-id="${x.c.id}"><span class="h num">${x.c.h}</span><span><span class="n">${esc(x.c.disc==="openbox"?"Open Box":x.c.n)}</span><br><span class="m">${DISC[x.c.disc].nombre}, ${fLarga.format(x.c.d)}</span></span></button>`).join("")}${E.map(e=>`<button class="proxima punta ${e.disc}" data-act="evento" data-id="${e.id}"><span class="h num">${e.h}</span><span><span class="n">Evento: ${esc(e.n)}</span><br><span class="m">${DISC[e.disc].nombre}, ${fLarga.format(e.d)}</span></span></button>`).join("")}</div>`
     :`<p class="vacio">Aún no tienes reservas esta semana.</p><button class="btn ${discPlan(s)==="funcional"?"btn-a":"btn-r"} punta" data-ir="${discPlan(s)}">Reservar una clase</button>`)
   :hist.length===0?`<p class="vacio">Aún no has venido a ninguna clase. Aquí verás las clases a las que vayas.</p>`:`<ul class="lista">${hist.map(x=>`<li><span><span class="tag" style="background:${DISC[x.c.disc].color}" aria-hidden="true"></span>${DISC[x.c.disc].nombre}: ${esc(x.c.n)}<br><small class="sub">${cap(fLarga.format(x.c.d))}, ${x.c.h}</small></span><span class="estado ${x.vino?"e-ok":"e-mal"}">${x.vino?"Asististe":"No viniste"}</span></li>`).join("")}</ul>`}
   </section>`};
@@ -2316,6 +2317,8 @@ CA.unshift([/^(.+) te ha regalado Jaleo$/,"$1 t'ha regalat Jaleo"],[/^Otro día,
 (()=>{const ca=s=>s.replace(/sesiones de personal/,"sessions de personal").replace(/sesión de personal/,"sessió de personal").replace(/clases/,"classes").replace(/clase\b/,"classe").replace(/ y /," i ");
   for(const cl of [0,1,2,3])for(const per of [0,1,2,3])if(cl||per){const[t,x]=adjTexto(cl,per);CA_EX.set(t,"T'hem sumat "+ca(t.slice(16)));
     CA_EX.set(x,[cl?"Ja pots reservar.":"",per?"Escriu al teu entrenador per quadrar la sessió.":""].filter(Boolean).join(" "))}})();
+/* Reservas: tocar una reserva para cancelarla */
+CA_EX.set("Toca una reserva para verla o cancelarla.","Toca una reserva per veure-la o cancel·lar-la.");
 /* Fin del mes de regalo */
 [["Tu mes de regalo ha terminado","El teu mes de regal s'ha acabat"],["Pon tu tarjeta para seguir","Posa la teva targeta per continuar"],
  ["No tienes ninguna tarjeta guardada. Si quieres seguir entrenando y formando parte de Jaleo, ponla ahora y sigues con tu plan.","No tens cap targeta desada. Si vols continuar entrenant i formant part de Jaleo, posa-la ara i continues amb el teu pla."],
